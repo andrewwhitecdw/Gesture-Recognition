@@ -229,7 +229,7 @@ if __name__ == '__main__':
                 
                 ''' If the the left arm or right arm is facing downwards, its score will be multiplied by -1 '''
                 if (not left_hand_up and not right_hand_up) or (((ys[idx][2] == 0) or (ys[idx][3] == 0)) and ((ys[idx][6] == 0) or (ys[idx][7] == 0))):
-                    scores *= -1
+                    scores[idx] *= -1
                 bD = np.array([1]) if True in [(ys[i/NUM_JOINTS][i % NUM_JOINTS] == 0 and last_ys[i/NUM_JOINTS][i % NUM_JOINTS] != 0) or (
                     ys[i/NUM_JOINTS][i % NUM_JOINTS] != 0 and last_ys[i/NUM_JOINTS][i % NUM_JOINTS] == 0) for i in range(numHumans*NUM_JOINTS)] else np.array([0])
                 if iter_num < num_frames:
