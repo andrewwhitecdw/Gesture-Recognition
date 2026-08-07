@@ -41,7 +41,7 @@ if __name__ == "__main__":
 	''' Debug argument '''
 	parser = argparse.ArgumentParser()
 	parser.add_argument('--debug', dest='debug', action='store_true')
-	parser.add_argument('--ckpt_name', '-c', dest='ckpt_name', type=str)
+	parser.add_argument('--ckpt', '--ckpt_name', '-c', dest='ckpt_name', type=str, default='popnn4311.ckpt')
 	parser.add_argument('--only-arm', '-o', dest='use_arm', action='store_true')
 	parser.add_argument('--multiply-by-score', '-m', dest='m_score', action='store_true')
 	parser.set_defaults(m_score=False)
