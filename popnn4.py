@@ -113,13 +113,13 @@ def network(x, weights, biases, keep_prob):
     #layer4 = tf.add(tf.matmul(layer3, weights['h4']),biases['b4'])
     #layer4 = tf.nn.relu(layer4)
     #layer4 = tf.nn.dropout(layer4, keep_prob)
-    outlayer = tf.layers.dense(inputs=layer3, units = noutput)
-    outlayer = tf.nn.softmax(outlayer, name  ="softmax_tensor")
+    outlayer = tf.layers.dense(inputs=layer3, units = noutput, name = "logits_tensor")
     return outlayer
 
 ''' Define cost, prediction, accuracy, etc. '''
-predictions = network(x, weights, biases, keep_prob)
-cost = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(logits=predictions, labels=y))
+logits = network(x, weights, biases, keep_prob)
+predictions = tf.nn.softmax(logits, name="softmax_tensor")
+cost = tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(logits=logits, labels=y))
 optimizer = tf.train.AdamOptimizer(learning_rate=popnn_vars['lr']).minimize(cost)
 correct_prediction = tf.equal(tf.argmax(predictions, 1), tf.argmax(y, 1))
 accTr = tf.reduce_mean(tf.cast(correct_prediction, "float"))
