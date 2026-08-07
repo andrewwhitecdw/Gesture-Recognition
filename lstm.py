@@ -62,7 +62,6 @@ class Model(nn.Module):
 		output = self.drop(F.tanh(self.fc1(output)))
 		output = self.drop(F.tanh(self.fc2(output)))
 		output = self.drop(F.tanh(self.fc3(output)))
-		output = F.logsigmoid(output)
 
 		return output, states
 
