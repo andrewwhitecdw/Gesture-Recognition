@@ -8,7 +8,6 @@ class Var():
         self.classes = {0: "None", 1: "Wave"}#, 2: "X Pose"}
         self.num_classes = len(self.classes)
         self.features = ["xDist", "yDist", "ScoreAvgs"]
-        self.features = ["Dist", "ScoreAvgs"]
         self.num_features = len(self.features)
         self.rate = 20
 
