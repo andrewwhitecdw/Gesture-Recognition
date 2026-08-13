@@ -161,8 +161,9 @@ if __name__ == '__main__':
 	bad_data = np.zeros(1)
 	temp_scores = np.zeros((num_frames, NUM_JOINTS))
 
+	last_num_humans = 0
+
 	while True:
-		last_num_humans = 0
 		ret_val, image = cam.read()
 		cv2.waitKey(200)
 
