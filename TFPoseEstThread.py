@@ -35,7 +35,7 @@ class PoseEstimator:
 
     def stop(self):
         '''stops Pose Estimation thread'''
-        self.isStopped = True
+        self.stopped = True
 
     def estimate_loop(self):
         '''continously does pose estimation on frames from video feed and sends it to display thread for displaying'''
