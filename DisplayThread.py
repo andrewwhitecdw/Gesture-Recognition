@@ -6,12 +6,12 @@ import thread
 from threading import Lock
 import time
 class DisplayThread:
-    def __init__(self, window_name):
+    def __init__(self, window_name, rate=30):
         self.window_name = window_name
         self.lock = Lock()
         self.stopped = True
         self.thread_handle = None
-        self.delay =  1000/v.get_rate()
+        self.delay = int(1000.0 / rate)
         self.fps_time = time.time()
 
     def start(self, queue):
