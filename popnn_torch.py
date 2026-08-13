@@ -57,7 +57,6 @@ class Model(nn.Module):
 		output = self.drop(F.relu(self.fc2(output)))
 		output = self.drop(F.relu(self.fc3(output)))
 		output = self.drop(F.relu(self.fc4(output)))
-		output = F.logsigmoid(output)
 
 		return output
 
