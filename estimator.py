@@ -350,6 +350,7 @@ class TfPoseEstimator:
 
             copy_x, copy_y = (target_w - cropped_w) // 2, (target_h - cropped_h) // 2
             npblank[copy_y:copy_y + cropped_h, copy_x:copy_x + cropped_w] = cropped
+            return npblank
         else:
             return cropped
 
