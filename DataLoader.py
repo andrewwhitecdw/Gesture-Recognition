@@ -43,8 +43,8 @@ class DataLoader:
         num_data = min_data
 
         ''' Read label '''
-        f = open(label_fn, 'r')
-        s = f.read()
+        with open(label_fn, 'r') as f:
+            s = f.read()
 
         ''' Check and set one hot encoded value '''
         label = np.zeros(self.num_classes)
