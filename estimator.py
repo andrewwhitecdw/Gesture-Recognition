@@ -234,7 +234,7 @@ class TfPoseEstimator:
         for human in humans:
             # draw point
             for i in range(common.CocoPart.Background.value):
-                if i not in human.body_parts.keys():
+                if i not in human.body_parts:
                     continue
 
                 body_part = human.body_parts[i]
@@ -244,7 +244,7 @@ class TfPoseEstimator:
 
             # draw line
             for pair_order, pair in enumerate(common.CocoPairsRender):
-                if pair[0] not in human.body_parts.keys() or pair[1] not in human.body_parts.keys():
+                if pair[0] not in human.body_parts or pair[1] not in human.body_parts:
                     continue
 
                 # npimg = cv2.line(npimg, centers[pair[0]], centers[pair[1]], common.CocoColors[pair_order], 3)
