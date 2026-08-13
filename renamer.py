@@ -11,7 +11,7 @@ parser = argparse.ArgumentParser("Data Renamer")
 parser.add_argument("--buffer", "-b", dest="buffer", required=True, type=int, help="increment labels and video numbers by this amount")
 args = parser.parse_args()
 
-buffer = args,buffer
+buffer = args.buffer
 data_file = "data"
 nums = []
 files = []
