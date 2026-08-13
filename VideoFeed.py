@@ -21,11 +21,14 @@ class VideoFeed:
     def frame_update(self):
         '''Continuously captures and updates frame'''
         while not self.stopped:
-            self.ret, self.img = self.cap.read()
+            ret, img = self.cap.read()
+            with self.lock:
+                self.ret, self.img = ret, img
 
     def read(self):
         ''' return image captured'''
-        return self.img
+        with self.lock:
+            return self.img
 
     def stop(self):
         '''stops video feed thread'''
