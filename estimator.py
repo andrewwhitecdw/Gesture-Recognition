@@ -68,10 +68,10 @@ class Human:
         return max([x.score for _, x in self.body_parts.items()])
 
     def parts(self):
-	return self.body_parts
+        return self.body_parts
 
     def part_nums(self):
-	return self.body_parts.keys()
+        return self.body_parts.keys()
 
     def __str__(self):
         return ' '.join([str(x) for x in self.body_parts.values()])
@@ -97,7 +97,7 @@ class BodyPart:
         return CocoPart(self.part_idx)
 
     def getData(self):
-	return (self.x, self.y, self.score)
+        return (self.x, self.y, self.score)
 
     def __str__(self):
         return 'BodyPart:%d-(%.2f, %.2f) score=%.2f' % (self.part_idx, self.x, self.y, self.score)
@@ -157,7 +157,7 @@ class TfPoseEstimator:
 
         self.graph = tf.get_default_graph()
         trt_graph = trt.create_inference_graph(input_graph_def=graph_def,outputs=["Openpose/concat_stage7"], max_batch_size=1,max_workspace_size_bytes=1 << 25,precision_mode='FP16',minimum_segment_size=50)
-	print(trt_graph)
+        print(trt_graph)
         tf.import_graph_def(trt_graph, name='TfPoseEstimator')
         self.persistent_sess = tf.Session(graph=self.graph, config=tf_config)
         writer = tf.summary.FileWriter('/tmp/estimator',self.persistent_sess.graph)
