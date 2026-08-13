@@ -11,7 +11,7 @@ parser = argparse.ArgumentParser("Data Renamer")
 parser.add_argument("--buffer", "-b", dest="buffer", required=True, type=int, help="increment labels and video numbers by this amount")
 args = parser.parse_args()
 
-buffer = args,buffer
+buffer = args.buffer
 data_file = "data"
 nums = []
 files = []
@@ -27,5 +27,5 @@ for i in range(len(nums)):
     fn = files[idx]
     nums.pop(idx)
     files.pop(idx)
-    os.rename(fn, "%s/video/videos/%d.npz" % (data_file, num + buffer))
+    os.rename("%s/video/videos/%s" % (data_file, fn), "%s/video/videos/%d.npz" % (data_file, num + buffer))
     os.rename("%s/video/labels/%d.txt" % (data_file, num), "%s/video/labels/%d.txt" % (data_file, num + buffer))
