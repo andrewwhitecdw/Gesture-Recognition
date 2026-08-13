@@ -230,7 +230,7 @@ if __name__ == "__main__":
 	debug = args.debug
 	gamma = args.gamma
 	use_arm = args.use_arm
-	m_score = m_score
+	m_score = args.m_score
 
 	ckpt_fn = "lstmpts/popnn/%s" % args.ckpt_fn
 	fn = "lstmpts/popnn/%s" % args.save_fn
